@@ -1,0 +1,105 @@
+.game-wrapper {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 12px;
+  transition: color 0.3s;
+}
+
+.title--cleared {
+  color: #2e7d32;
+}
+
+.title--gameover {
+  color: red;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.ctrl-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #555;
+}
+.ctrl-input {
+  width: 72px;
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #111;
+  background: #fff;
+}
+.ctrl-input:focus {
+  outline: none;
+  border-radius: #888;
+}
+.ctrl-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: #111;
+  min-width: 48px;
+}
+
+.btn {
+  padding: 5px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 4px;
+  border: 1px solid #bbb;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+  white-space: nowrap;
+}
+.btn:hover{
+    background: #f0f0f0;
+}
+.btn:active{
+    transform: scale(0.97);
+}
+.btn--play{
+    border-color: #555;
+}
+.btn--auto-on{
+    background: #e8f5e9;
+    border-color: #669cbb;
+    color: #2e507d;
+}
+.btn--auto-on:hover{
+    background: #dcedc8;
+}
+
+.game-area{
+    position: relative;
+    width: 100%;
+    height: 420px;
+    border: 2px solid #333;
+    border-radius: 4px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.next-label{
+    margin-top: 8px;
+    font-size: 13px;
+    color: #666;
+    font-style: italic;
+}
