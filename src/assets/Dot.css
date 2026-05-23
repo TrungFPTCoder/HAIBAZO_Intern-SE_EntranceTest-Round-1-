@@ -1,0 +1,53 @@
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  border: 1.5px solid #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.5s ease background 0.2s border-color 0.2s color 0.2s;
+}
+
+.dot:hover {
+  border-color: #e53935;
+  color: #e53935;
+}
+.dot--clicked {
+  background: #ef5350;
+  border-color: #ef5350;
+  color: #fff;
+  cursor: default;
+  animation: fadeOut 3s linear forwards;
+}
+.dot--clicked:hover {
+  border-color: #ef5350;
+  color: #fff;
+}
+.dot--gone {
+  opacity: 0;
+  pointer-events: none;
+}
+.dot--clicked .dot-num {
+  color: #333;
+}
+.dot-time {
+  font-size: 0.7em;
+  color: #fff;
+}
+.dot--paused {
+  animation-play-state: paused;
+}
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
