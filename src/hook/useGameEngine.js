@@ -26,7 +26,7 @@ export default function useGameEngine() {
   const [elapsed, setElapsed] = useState(0);
   const [status, setStatus] = useState("idle");
   const [autoPlay, setAutoPlay] = useState(false);
-  const [disappearCount, setDisapearCount] = useState(0);
+  const [disappearCount, setDisappearCount] = useState(0);
   const [totalDots, setTotalDots] = useState(0);
 
   const areaRef = useRef(null);
@@ -40,21 +40,6 @@ export default function useGameEngine() {
   const disappearRef = useRef(0);
   const totalRef = useRef(0);
 
-  useEffect(() => {
-    nextNumRef.current = nextNum;
-  }, [nextNum]);
-  useEffect(() => {
-    statusRef.current = status;
-  }, [status]);
-  useEffect(() => {
-    autoPlayRef.current = autoPlay;
-  }, [autoPlay]);
-  useEffect(() => {
-    disappearRef.current = disappearCount;
-  }, [disappearCount]);
-  useEffect(() => {
-    totalRef.current = totalDots;
-  }, [totalDots]);
 
   const stopTimer = useCallback(() => {
     clearInterval(timerRef.current);
@@ -73,9 +58,15 @@ export default function useGameEngine() {
     fadeTimeoutsRef.current.clear();
   }, []);
 
+  const clearAllTimers = useCallback(() => {
+    stopTimer();
+    stopAuto();
+    clearFadeTimeouts();
+  }, [stopTimer, stopAuto, clearFadeTimeouts]);
+
   const handleDotDisappear = useCallback(() => {
     const newCount = disappearRef.current + 1;
-    setDisapearCount(newCount);
+    setDisappearCount(newCount);
     disappearRef.current = newCount;
     if (newCount === totalRef.current) {
       stopTimer();
@@ -88,21 +79,6 @@ export default function useGameEngine() {
   const clickDot = useCallback(
     (num) => {
       if (statusRef.current !== "playing") return;
-      if (num !== nextNumRef.current) {
-        stopTimer();
-        stopAuto();
-        clearFadeTimeouts();
-        setStatus("gameover");
-        statusRef.current = "gameover";
-        setDots((prev) =>
-          prev.map((d) =>
-            d.num === num
-              ? { ...d, state: "clicked", remainingTime: FADE_DELAY_MS / 1000 }
-              : d,
-          ),
-        );
-        return;
-      }
       setDots((prev) =>
         prev.map((d) =>
           d.num === num
@@ -110,6 +86,13 @@ export default function useGameEngine() {
             : d,
         ),
       );
+
+      if (num !== nextNumRef.current) {
+        clearAllTimers();
+        setStatus("gameover");
+        statusRef.current = "gameover";
+        return;
+      }
 
       const newNext = nextNumRef.current + 1;
       setNextNum(newNext);
@@ -125,7 +108,7 @@ export default function useGameEngine() {
 
       fadeTimeoutsRef.current.add(fadeTimeoutId);
     },
-    [handleDotDisappear, stopAuto, stopTimer],
+    [handleDotDisappear, clearAllTimers],
   );
 
   const scheduleAuto = useCallback(() => {
@@ -138,9 +121,7 @@ export default function useGameEngine() {
   }, [clickDot]);
 
   const startGame = useCallback(() => {
-    stopTimer();
-    stopTimer();
-    clearFadeTimeouts();
+    clearAllTimers();
 
     const area = areaRef.current;
     const areaW = area ? area.clientWidth : FALLBACK_AREA_WIDTH;
@@ -158,7 +139,7 @@ export default function useGameEngine() {
     setNextNum(1);
     setStatus("playing");
     setElapsed(0);
-    setDisapearCount(0);
+    setDisappearCount(0);
     setTotalDots(count);
 
     timerRef.current = setInterval(() => {
@@ -182,7 +163,7 @@ export default function useGameEngine() {
     if (autoPlayRef.current) {
       setTimeout(scheduleAuto, TIMER_TICK_MS);
     }
-  }, [clearFadeTimeouts, points, scheduleAuto, stopAuto, stopTimer]);
+  }, [clearAllTimers, points, scheduleAuto]);
 
   const toggleAuto = useCallback(() => {
     const next = !autoPlayRef.current;
@@ -201,11 +182,9 @@ export default function useGameEngine() {
 
   useEffect(
     () => () => {
-      stopTimer();
-      stopAuto();
-      clearFadeTimeouts();
+      clearAllTimers();
     },
-    [clearFadeTimeouts, stopAuto, stopTimer],
+    [clearAllTimers],
   );
 
   return {
